@@ -33,17 +33,17 @@ const projects = [
     visual: 'school',
     note: 'Administrative workflows'
   },
-  {
-    id: 'parish',
-    category: 'ERP',
-    eyebrow: 'COMMUNITY MANAGEMENT',
-    title: 'Parish Management ERP',
-    description: 'A web-based parish administration system focused on organizing community records and streamlining routine processes.',
-    stack: ['PHP', 'Laravel', 'MySQL'],
-    icon: Church,
-    visual: 'parish',
-    note: 'Records & operations'
-  },
+  // {
+  //   id: 'parish',
+  //   category: 'ERP',
+  //   eyebrow: 'COMMUNITY MANAGEMENT',
+  //   title: 'Parish Management ERP',
+  //   description: 'A web-based parish administration system focused on organizing community records and streamlining routine processes.',
+  //   stack: ['PHP', 'Laravel', 'MySQL'],
+  //   icon: Church,
+  //   visual: 'parish',
+  //   note: 'Records & operations'
+  // },
   {
     id: 'automotive',
     category: 'AI',
