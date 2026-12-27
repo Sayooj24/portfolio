@@ -15,6 +15,8 @@ import {
 
 import './AutomotiveAI.css'
 
+import { useEffect } from 'react'
+
 const base = import.meta.env.BASE_URL
 
 const screenshots = [
@@ -94,6 +96,13 @@ function ArchitectureNode({ icon: Icon, title, description, className = '' }) {
 }
 
 export default function AutomotiveAI() {
+    useEffect(() => {
+        window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'instant',
+        })
+    }, [])
   return (
     <main className="automotive-page">
 
@@ -134,9 +143,19 @@ export default function AutomotiveAI() {
             <span>Ollama</span>
           </div>
 
-          <a href="#aa-overview" className="aa-primary-button">
+          <a
+            href="#aa-overview"
+            className="aa-primary-button"
+            onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('aa-overview')?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start',
+                })
+            }}
+            >
             Explore the project <ArrowUpRight size={17} />
-          </a>
+            </a>
         </div>
 
         <div className="aa-hero-visual">

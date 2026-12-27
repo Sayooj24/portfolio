@@ -88,3 +88,49 @@ h1{font-size:clamp(3.4rem,8vw,6.2rem);line-height:1;letter-spacing:-.065em;margi
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;transition:none!important}.scroll-progress{display:none!important}}
 @media(max-width:360px){.resume-link{font-size:0;gap:0;margin:0;padding:11px}.nav-shell{padding-inline:10px}}
 .hero{overflow-x:clip}
+
+/* Featured project CTA */
+.project-more-featured {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px 13px 12px 17px;
+  border: 1px solid rgba(255, 116, 56, 0.35);
+  border-radius: 12px;
+  background: rgba(255, 116, 56, 0.09);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all .25s ease;
+}
+
+.project-more-featured:hover {
+  background: rgba(255, 116, 56, 0.17);
+  border-color: #ff7438;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 116, 56, 0.12);
+}
+
+.project-more-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 9px;
+  background: #ff7438;
+  color: #160d08;
+  transition: transform .25s ease;
+}
+
+.project-more-featured:hover .project-more-icon {
+  transform: translate(2px, -2px);
+}
+
+.aa-hero {
+  padding-top: 8px;
+}

@@ -209,17 +209,20 @@ function ProjectCard({ project }) {
         <p>{project.description}</p>
         <div className="tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
         {project.id === 'automotive' ? (
-  <Link className="project-more" to="/projects/automotive-ai">
-    Explore Project <ArrowUpRight size={15} />
-  </Link>
-) : (
-  <a
-    className="project-more"
-    href={`mailto:${email}?subject=${encodeURIComponent(project.title)}`}
-  >
-    Ask me about this project <ArrowUpRight size={15} />
-  </a>
-)}
+            <Link className="project-more project-more-featured" to="/projects/automotive-ai">
+                <span>View Project Case Study</span>
+                <span className="project-more-icon">
+                <ArrowUpRight size={17} />
+                </span>
+            </Link>
+            ) : (
+            <a
+                className="project-more"
+                href={`mailto:${email}?subject=${encodeURIComponent(project.title)}`}
+            >
+                Ask me about this project <ArrowUpRight size={15} />
+            </a>
+            )}
       </div>
     </article>
   )
@@ -387,12 +390,45 @@ function Home() {
         </section>
       </main>
 
-      <footer className="site-footer section-wrap">
+      {/* <footer className="site-footer section-wrap">
         <a className="brand" href="#home"><span className="brand-mark">SV</span><span>Sayooj V.</span></a>
         <span>Designed with intent. Built with curiosity.</span>
         <a href="#home">Back to top</a>
         <small>© {new Date().getFullYear()} SAYOOJ V.</small>
-      </footer>
+      </footer> */}
+      <footer className="site-footer section-wrap">
+        <a
+            className="brand"
+            href="#home"
+            onClick={(e) => {
+            e.preventDefault()
+            document.getElementById('home')?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start',
+            })
+            }}
+        >
+            <span className="brand-mark">SV</span>
+            <span>Sayooj V.</span>
+        </a>
+
+        <span>Designed with intent. Built with curiosity.</span>
+
+        <a
+            href="#home"
+            onClick={(e) => {
+            e.preventDefault()
+            document.getElementById('home')?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start',
+            })
+            }}
+        >
+            Back to top
+        </a>
+
+        <small>© {new Date().getFullYear()} SAYOOJ V.</small>
+        </footer>
     </div>
   )
 }
