@@ -176,6 +176,17 @@ function ActionLink({ href, children, variant = 'primary', icon, ...rest }) {
 }
 
 function ProjectArtwork({ project }) {
+    if (project.id === 'automotive') {
+        return (
+        <div className="project-artwork artwork-automotive">
+            <img
+            src={`${import.meta.env.BASE_URL}images/automotive-ai-cover.png`}
+            alt="Automotive AI Training Assistant"
+            className="automotive-cover-image"
+            />
+        </div>
+        )
+    }
   const Icon = project.icon
   return (
     <div className={`project-artwork artwork-${project.visual}`}>
@@ -248,24 +259,24 @@ function Home() {
             <span className="brand-mark">SV</span>
             <span className="brand-name">Sayooj V</span></a> */}
             <a
-  className="brand"
-  href="#home"
-  aria-label="Sayooj V. home"
-  onClick={(e) => {
-    e.preventDefault()
-    document.getElementById('home')?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    })
-  }}
->
-  <img
-    className="brand-photo"
-    src={`${import.meta.env.BASE_URL}images/profile.webp`}
-    alt="Sayooj V"
-  />
-  <span className="brand-name">Sayooj V</span>
-</a>
+                className="brand"
+                href="#home"
+                aria-label="Sayooj V. home"
+                onClick={(e) => {
+                    e.preventDefault()
+                    document.getElementById('home')?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start',
+                    })
+                }}
+                >
+                <img
+                    className="brand-photo"
+                    src={`${import.meta.env.BASE_URL}images/profile.webp`}
+                    alt="Sayooj V"
+                />
+                <span className="brand-name">Sayooj V</span>
+                </a>
           <NavTrack />
           <div className="nav-actions">
             <a className="icon-button" href={linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
