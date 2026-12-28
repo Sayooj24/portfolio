@@ -254,6 +254,9 @@ h1{font-size:clamp(3.4rem,8vw,6.2rem);line-height:1;letter-spacing:-.065em;margi
   .project-filter {
     width: 100%;
     max-width: 340px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .project-filter button {

@@ -267,7 +267,7 @@ function ProjectFilter({ filter, setFilter }) {
   const active = options.findIndex(([value]) => value === filter)
 
   const down = (e) => {
-    if (e.button !== 0) return
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return
 
     dragged.current = false
     drag.current = {
@@ -341,9 +341,7 @@ function ProjectFilter({ filter, setFilter }) {
       onPointerMove={move}
       onPointerUp={end}
       onPointerCancel={end}
-      onPointerLeave={(e) => {
-        if (!dragged.current) drag.current = null
-      }}
+      
       onClickCapture={(e) => {
         if (dragged.current && e.detail) {
           e.preventDefault()
