@@ -382,3 +382,37 @@ h1{font-size:clamp(3.4rem,8vw,6.2rem);line-height:1;letter-spacing:-.065em;margi
 .project-card:hover .automotive-cover-image {
   transform: scale(1.035);
 }
+
+/* remove select overlay */
+/* Remove default mobile tap highlight from project filters */
+.project-filter,
+.project-filter button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Prevent the browser's default focus appearance */
+.project-filter button {
+  outline: none;
+}
+
+.project-filter button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Remove mobile tap highlight from navigation */
+.nav-track,
+.nav-track a {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.nav-track a {
+  outline: none;
+}
+
+.nav-track a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
