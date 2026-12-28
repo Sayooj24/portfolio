@@ -11,13 +11,22 @@ import {
   MessageSquare,
   CheckCircle2,
   Clock3,
+  Download,
+  Linkedin,
+  Mail,
+  Moon,
+  Sun,
 } from 'lucide-react'
 
 import './AutomotiveAI.css'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 const base = import.meta.env.BASE_URL
+
+const resume = `${base}resume.pdf`
+const linkedin = 'https://www.linkedin.com/in/sayooj-v-725650229/'
+const email = 'sayoojv24@gmail.com'
 
 const screenshots = [
   {
@@ -96,24 +105,107 @@ function ArchitectureNode({ icon: Icon, title, description, className = '' }) {
 }
 
 export default function AutomotiveAI() {
-    useEffect(() => {
-        window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'instant',
-        })
-    }, [])
+  const [light, setLight] = useState(
+    () => document.documentElement.dataset.theme === 'light'
+  )
+  const [showBackButton, setShowBackButton] = useState(false)
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    })
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = light ? 'light' : 'dark'
+
+    const themeColor = document.querySelector('meta[name="theme-color"]')
+
+    if (themeColor) {
+      themeColor.content = light ? '#f7f3f6' : '#09070a'
+    }
+
+    try {
+      localStorage.setItem('theme', light ? 'light' : 'dark')
+    } catch {}
+  }, [light])
+
+  useEffect(() => {
+  const handleScroll = () => {
+    setShowBackButton(window.scrollY > 100)
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true })
+
+  handleScroll()
+
+  return () => {
+    window.removeEventListener('scroll', handleScroll)
+  }
+}, [])
+
   return (
     <main className="automotive-page">
 
-      {/* Navigation */}
-      <header className="aa-header">
-        <Link to="/" className="aa-back">
-          <ArrowLeft size={17} />
-          Back to portfolio
-        </Link>
-        <span className="aa-header-label">PROJECT CASE STUDY · 01</span>
-      </header>
+      {/* Main Navigation */}
+<header className="site-header">
+  <nav className="nav-shell" aria-label="Main navigation">
+
+    <Link to="/" className="brand" aria-label="Sayooj V. home">
+      <img
+        className="brand-photo"
+        src={`${base}images/profile.webp`}
+        alt="Sayooj V"
+      />
+      <span className="brand-name">Sayooj V</span>
+    </Link>
+
+    
+
+    <div className="nav-actions">
+
+      <a
+        className="icon-button"
+        href={linkedin}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="LinkedIn"
+      >
+        <Linkedin size={18} />
+      </a>
+
+      <a
+        className="icon-button"
+        href={`mailto:${email}`}
+        aria-label="Email"
+      >
+        <Mail size={18} />
+      </a>
+
+      <button
+        type="button"
+        className="icon-button"
+        onClick={() => setLight(!light)}
+        aria-label={light ? 'Use dark theme' : 'Use light theme'}
+      >
+        {light ? <Moon size={18} /> : <Sun size={18} />}
+      </button>
+
+      <a
+        className="resume-link"
+        href={resume}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <Download size={15} />
+        Resume
+      </a>
+
+    </div>
+  </nav>
+</header>
 
       {/* Hero */}
       <section className="aa-hero">
@@ -341,6 +433,11 @@ export default function AutomotiveAI() {
           </div>
         </div>
 
+
+<footer className="aa-footer">
+  <span>Automotive AI Assistant</span>
+  <span>Case study · Sayooj V.</span>
+</footer>
         <div className="aa-stream-tech">
           <span>PHP cURL</span>
           <span>StreamedResponse</span>
@@ -460,6 +557,16 @@ export default function AutomotiveAI() {
         <span>Case study · Sayooj V.</span>
       </footer>
 
+
+<Link
+  to="/"
+  className={`aa-floating-back ${showBackButton ? 'visible' : ''}`}
+  aria-label="Back to portfolio"
+  tabIndex={showBackButton ? 0 : -1}
+>
+  <ArrowLeft size={18} />
+  <span>Back to portfolio</span>
+</Link>
     </main>
   )
 }

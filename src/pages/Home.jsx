@@ -61,7 +61,7 @@ const projects = [
     category: 'AI',
     eyebrow: 'AI / KNOWLEDGE ASSISTANT',
     title: 'Automotive AI Assistant',
-    description: 'An ongoing automotive training assistant that helps trainee mechanics explore vehicle systems, technical concepts and workshop diagnostics through a conversational interface.',
+    description: 'An AI-powered automotive training platform integrating a locally hosted Qwen3 model with Laravel to deliver real-time conversational guidance on vehicle systems, repair procedures and diagnostics.',
     stack: ['Laravel', 'React 19', 'Qwen 3 8B', 'Ollama'],
     icon: CarFront,
     visual: 'automotive',
@@ -176,34 +176,48 @@ function ActionLink({ href, children, variant = 'primary', icon, ...rest }) {
 }
 
 function ProjectArtwork({ project }) {
-    if (project.id === 'automotive') {
-        return (
-        <div className="project-artwork artwork-automotive">
-            <img
-            src={`${import.meta.env.BASE_URL}images/automotive-ai-cover.png`}
-            alt="Automotive AI Training Assistant"
-            className="automotive-cover-image"
-            />
-        </div>
-        )
-    }
   const Icon = project.icon
+
+  if (project.id === 'automotive') {
+    return (
+      <div className="project-artwork artwork-automotive">
+        <img
+          src={`${import.meta.env.BASE_URL}images/automotive-ai-cover.png`}
+          alt="Automotive AI Training Assistant"
+          className="automotive-cover-image"
+        />
+
+        <div className="artwork-floating-icon">
+          <Icon size={27} strokeWidth={1.5} />
+        </div>
+
+        <span className="artwork-caption">{project.note}</span>
+      </div>
+    )
+  }
+
   return (
     <div className={`project-artwork artwork-${project.visual}`}>
       <div className="artwork-glow" />
       <div className="artwork-window">
-        <div className="artwork-window-top"><span /><span /><span /><i>{project.id}.app</i></div>
+        <div className="artwork-window-top">
+          <span /><span /><span /><i>{project.id}.app</i>
+        </div>
         <div className="artwork-window-content">
           <div className="artwork-sidebar"><b /><b /><b /><b /></div>
           <div className="artwork-dashboard">
             <div className="dashboard-heading"><span /><span /></div>
             <div className="dashboard-metrics"><i /><i /><i /></div>
-            <div className="dashboard-chart"><b /><b /><b /><b /><b /><b /><b /></div>
+            <div className="dashboard-chart">
+              <b /><b /><b /><b /><b /><b /><b />
+            </div>
             <div className="dashboard-lines"><i /><i /><i /></div>
           </div>
         </div>
       </div>
-      <div className="artwork-floating-icon"><Icon size={27} strokeWidth={1.5} /></div>
+      <div className="artwork-floating-icon">
+        <Icon size={27} strokeWidth={1.5} />
+      </div>
       <span className="artwork-caption">{project.note}</span>
     </div>
   )
@@ -236,6 +250,122 @@ function ProjectCard({ project }) {
             )}
       </div>
     </article>
+  )
+}
+
+function ProjectFilter({ filter, setFilter }) {
+  const track = useRef(null)
+  const drag = useRef(null)
+  const dragged = useRef(false)
+
+  const options = [
+    ['all', 'All work'],
+    ['erp', 'ERP systems'],
+    ['ai', 'AI'],
+  ]
+
+  const active = options.findIndex(([value]) => value === filter)
+
+  const down = (e) => {
+    if (e.button !== 0) return
+
+    dragged.current = false
+    drag.current = {
+      startX: e.clientX,
+      lastX: e.clientX,
+      index: active,
+    }
+  }
+
+  const move = (e) => {
+    const d = drag.current
+    if (!d) return
+
+    const el = track.current
+
+    if (!dragged.current) {
+      if (Math.abs(e.clientX - d.startX) < 6) return
+
+      dragged.current = true
+      el.setPointerCapture(e.pointerId)
+      el.classList.add('dragging')
+    }
+
+    const box = el.getBoundingClientRect()
+
+    d.index = Math.min(
+      options.length - 1,
+      Math.max(
+        0,
+        ((e.clientX - box.left) / box.width) * options.length - 0.5
+      )
+    )
+
+    el.style.setProperty('--i', d.index)
+
+    el.style.setProperty(
+      '--stretch',
+      1 + Math.min(0.35, Math.abs(e.clientX - d.lastX) / 60)
+    )
+
+    d.lastX = e.clientX
+  }
+
+  const end = (e) => {
+    const d = drag.current
+    drag.current = null
+
+    if (!d || !dragged.current) return
+
+    const el = track.current
+    el.classList.remove('dragging')
+    el.style.setProperty('--stretch', 1)
+
+    const target =
+      e.type === 'pointercancel'
+        ? active
+        : Math.round(d.index)
+
+    el.style.setProperty('--i', target)
+    setFilter(options[target][0])
+  }
+
+  return (
+    <div
+      className="project-filter project-filter-track"
+      ref={track}
+      style={{ '--i': active }}
+      role="group"
+      aria-label="Filter projects"
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={end}
+      onPointerCancel={end}
+      onPointerLeave={(e) => {
+        if (!dragged.current) drag.current = null
+      }}
+      onClickCapture={(e) => {
+        if (dragged.current && e.detail) {
+          e.preventDefault()
+          e.stopPropagation()
+          dragged.current = false
+        }
+      }}
+    >
+      <span className="nav-lens" aria-hidden="true" />
+
+      {options.map(([value, label]) => (
+        <button
+          key={value}
+          type="button"
+          className={filter === value ? 'active' : ''}
+          aria-pressed={filter === value}
+          onClick={() => setFilter(value)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
   )
 }
 
@@ -366,11 +496,7 @@ function Home() {
             <h2 className="section-title">Featured <span className="name-gradient">projects.</span></h2>
             <p>A few systems and ideas from my development journey.</p>
           </div>
-          <div className="project-filter" role="group" aria-label="Filter projects">
-            {[['all', 'All work'], ['erp', 'ERP systems'], ['ai', 'AI']].map(([value, text]) => (
-              <button type="button" key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{text}</button>
-            ))}
-          </div>
+          <ProjectFilter filter={filter} setFilter={setFilter} />
           <div className="projects-grid">
             {shown.map((project) => <ProjectCard key={project.id} project={project} />)}
           </div>
