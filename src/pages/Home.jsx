@@ -27,7 +27,7 @@ const projects = [
     id: 'college',
     category: 'ERP',
     eyebrow: 'EDUCATION TECHNOLOGY',
-    title: 'Engineering College ERP',
+    title: 'AUTONOMOUS Engineering College ERP',
     description: 'A multi-module academic ERP supporting transport management, examination workflows, applicant management and administrative operations.',
     stack: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
     icon: GraduationCap,
@@ -261,7 +261,7 @@ function ProjectFilter({ filter, setFilter }) {
   const options = [
     ['all', 'All work'],
     ['erp', 'ERP systems'],
-    ['ai', 'AI'],
+    ['ai', 'Local LLM'],
   ]
 
   const active = options.findIndex(([value]) => value === filter)
@@ -508,7 +508,7 @@ function Home() {
             <p>Technologies I use to build and ship practical applications.</p>
           </div>
           <div className="skills-grid">
-            <div className="skill-group"><span className="skill-label">LANGUAGES</span><div className="tags"><span>PHP</span><span>JavaScript</span><span>Python</span><span>Java</span><span>SQL</span><span>HTML5</span><span>CSS3</span></div></div>
+            <div className="skill-group"><span className="skill-label">LANGUAGES</span><div className="tags"><span>PHP</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>HTML5</span><span>CSS3</span></div></div>
             <div className="skill-group"><span className="skill-label">FRAMEWORKS & FRONTEND</span><div className="tags"><span>Laravel</span><span>Bootstrap</span><span>Blade</span><span>AJAX</span><span>React</span><span>REST APIs</span></div></div>
             <div className="skill-group"><span className="skill-label">DATABASE & TOOLS</span><div className="tags"><span>MySQL</span><span>Git</span><span>GitHub</span><span>Postman</span><span>VS Code</span><span>WampServer</span></div></div>
           </div>
