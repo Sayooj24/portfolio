@@ -28,11 +28,22 @@ const projects = [
     category: 'ERP',
     eyebrow: 'EDUCATION TECHNOLOGY',
     title: 'AUTONOMOUS Engineering College ERP',
-    description: 'A multi-module academic ERP supporting transport management, examination workflows, applicant management and administrative operations.',
+    description: 'A comprehensive multi-module ERP developed from the ground up for an autonomous engineering college, supporting academic administration, examination management and institutional operations.',
     stack: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
     icon: GraduationCap,
     visual: 'college',
     note: 'Autonomous Engineering College Workflows'
+  },
+  {
+    id: 'automotive',
+    category: 'AI',
+    eyebrow: 'AI / KNOWLEDGE ASSISTANT',
+    title: 'Automotive AI Assistant',
+    description: 'An AI-powered automotive training platform integrating a locally hosted Qwen3 model with Laravel to deliver real-time conversational guidance on vehicle systems, repair procedures and diagnostics.',
+    stack: ['Laravel', 'React 19', 'Qwen 3 8B', 'Ollama'],
+    icon: CarFront,
+    visual: 'automotive',
+    note: 'Ongoing AI assistant'
   },
   {
     id: 'school',
@@ -56,17 +67,7 @@ const projects = [
   //   visual: 'parish',
   //   note: 'Records & operations'
   // },
-  {
-    id: 'automotive',
-    category: 'AI',
-    eyebrow: 'AI / KNOWLEDGE ASSISTANT',
-    title: 'Automotive AI Assistant',
-    description: 'An AI-powered automotive training platform integrating a locally hosted Qwen3 model with Laravel to deliver real-time conversational guidance on vehicle systems, repair procedures and diagnostics.',
-    stack: ['Laravel', 'React 19', 'Qwen 3 8B', 'Ollama'],
-    icon: CarFront,
-    visual: 'automotive',
-    note: 'Ongoing AI assistant'
-  },
+  
 ]
 
 const sections = ['home', 'about', 'projects', 'skills', 'experience', 'contact']
@@ -178,6 +179,25 @@ function ActionLink({ href, children, variant = 'primary', icon, ...rest }) {
 function ProjectArtwork({ project }) {
   const Icon = project.icon
 
+  if (project.id === 'college') {
+    return (
+      <div className="project-artwork artwork-college">
+        <img
+          src={`${import.meta.env.BASE_URL}images/college-erp-cover.png`}
+          alt="Autonomous Engineering College ERP"
+          className="college-cover-image"
+          loading="lazy"
+        />
+
+        <div className="artwork-floating-icon">
+          <Icon size={27} strokeWidth={1.5} />
+        </div>
+
+        <span className="artwork-caption">{project.note}</span>
+      </div>
+    )
+  }
+
   if (project.id === 'automotive') {
     return (
       <div className="project-artwork artwork-automotive">
@@ -233,21 +253,28 @@ function ProjectCard({ project }) {
         <h3><Icon size={20} /> {project.title}</h3>
         <p>{project.description}</p>
         <div className="tags">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        {project.id === 'automotive' ? (
-            <Link className="project-more project-more-featured" to="/projects/automotive-ai">
-                <span>View Project Case Study</span>
-                <span className="project-more-icon">
-                <ArrowUpRight size={17} />
-                </span>
-            </Link>
-            ) : (
-            <a
-                className="project-more"
-                href={`mailto:${email}?subject=${encodeURIComponent(project.title)}`}
-            >
-                Ask me about this project <ArrowUpRight size={15} />
-            </a>
-            )}
+        {project.id === 'automotive' || project.id === 'college' ? (
+  <Link
+    className="project-more project-more-featured"
+    to={
+      project.id === 'automotive'
+        ? '/projects/automotive-ai'
+        : '/projects/engineering-college-erp'
+    }
+  >
+    <span>View Experience Case Study</span>
+    <span className="project-more-icon">
+      <ArrowUpRight size={17} />
+    </span>
+  </Link>
+) : (
+  <a
+    className="project-more"
+    href={`mailto:${email}?subject=${encodeURIComponent(project.title)}`}
+  >
+    Ask me about this project <ArrowUpRight size={15} />
+  </a>
+)}
       </div>
     </article>
   )

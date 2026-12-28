@@ -419,3 +419,30 @@ h1{font-size:clamp(3.4rem,8vw,6.2rem);line-height:1;letter-spacing:-.065em;margi
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+/* Autonomous Engineering College ERP cover */
+.artwork-college {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  padding: 0 !important;
+  background: #eaf3ff !important;
+  isolation: isolate;
+}
+
+.artwork-college .college-cover-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .college-cover-image {
+  transform: scale(1.035);
+}

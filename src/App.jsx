@@ -1,7 +1,7 @@
-
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
 import AutomotiveAI from './pages/projects/AutomotiveAI'
+import EngineeringCollegeERP from './pages/projects/EngineeringCollegeERP'
 
 function NotFound() {
   return (
@@ -21,6 +21,10 @@ export default function App() {
         <Route
           path="/projects/automotive-ai"
           element={<AutomotiveAI />}
+        />
+        <Route
+          path="/projects/engineering-college-erp"
+          element={<EngineeringCollegeERP />}
         />
         <Route path="*" element={<NotFound />} />
       </Routes>
