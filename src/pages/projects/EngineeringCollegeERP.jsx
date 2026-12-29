@@ -358,36 +358,12 @@ export default function EngineeringCollegeERP() {
         </div>
       </section>
 
-      {/* Contributions */}
-      <section className="ce-section">
-        <SectionHeading
-          eyebrow="02 / MY CONTRIBUTIONS"
-          title="Where I contributed."
-          description="My work involved developing and maintaining different parts of the ERP, with responsibilities across several modules and workflows."
-        />
-
-        <div className="ce-contribution-grid">
-          {contributions.map((item, index) => {
-            const Icon = item.icon
-
-            return (
-              <article className="ce-contribution-card" key={item.title}>
-                <div className="ce-contribution-top">
-                  <span>0{index + 1}</span>
-                  <Icon size={22} />
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            )
-          })}
-        </div>
-      </section>
+      
 
       {/* Gallery */}
       <section className="ce-section ce-gallery-section">
         <SectionHeading
-          eyebrow="03 / SELECTED INTERFACES"
+          eyebrow="02 / SELECTED INTERFACES"
           title="A glimpse of the workflows."
           description="A small selection of interface examples from the ERP work. Screenshots are illustrative portfolio samples, not a representation of the complete platform."
         />
@@ -418,7 +394,7 @@ export default function EngineeringCollegeERP() {
       {/* Technology */}
       <section className="ce-section">
         <SectionHeading
-          eyebrow="04 / TECHNOLOGY"
+          eyebrow="03 / TECHNOLOGY"
           title="The development stack."
           description="Core technologies used in my work on the application."
         />
@@ -444,7 +420,7 @@ export default function EngineeringCollegeERP() {
       {/* Professional context */}
       <section className="ce-section">
         <SectionHeading
-          eyebrow="05 / PROFESSIONAL EXPERIENCE"
+          eyebrow="04 / PROFESSIONAL EXPERIENCE"
           title="Built as part of a team."
           description="Led the development of an institutional ERP platform from the ground up, working across its architecture, core functionality and multiple application modules."
         />
